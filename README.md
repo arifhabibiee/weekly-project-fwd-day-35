@@ -1,68 +1,175 @@
-# NexxaTech — Product Catalog
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/images/nexxa-logo-light.svg">
+  <img src="public/images/nexxa-logo-dark.svg" alt="Nexxa" width="180">
+</picture>
 
-Mini Project Full Stack Web Development Batch 13 Day 30, dikembangkan dari Product Catalog pada Mini Project Day 26 menggunakan React, Vite, dan Tailwind CSS v4. Project ini berfokus pada pengembangan katalog produk, integrasi API, dan pengembangan antarmuka yang responsif secara bertahap.
+# Nexxa — Product Catalog
 
-## Features
+Nexxa adalah aplikasi frontend katalog produk berbasis React yang dikembangkan untuk Mini Project Full Stack Web Development Bootcamp Batch 13 (Day 30) di Dibimbing. Project ini merupakan pengembangan dari katalog produk pada mini project sebelumnya, dengan integrasi Fake Store API dan antarmuka bertema Olive Street.
 
-- Product catalog dengan 12 produk dan 5 kategori.
-- Reusable React components.
-- Penggunaan Props dan list rendering dengan `map()`.
-- Product detail dialog menggunakan `useState`, callback props, dan elemen HTML `dialog`.
-- Responsive layout untuk desktop, tablet, dan mobile.
-- Search, category filters, Cart, dan Login sebagai visual preview.
+Repository: [mini-project-fwd-day-30](https://github.com/arifhabibiee/mini-project-fwd-day-30)
 
-## Technologies
+## Fitur
 
-- React
-- JavaScript (JSX)
-- Vite
-- Tailwind CSS v4
-- HTML
-- CSS
+### Fitur utama
 
-## Getting Started
+- Menampilkan daftar produk, kategori, dan detail produk dari Fake Store API.
+- Category filtering melalui endpoint kategori API.
+- Pagination dengan enam produk per halaman.
+- Loading, empty, error, dan retry state untuk pengambilan data.
+- Layout responsif untuk desktop dan mobile dengan reusable React components.
 
-### Prerequisites
+### Fitur tambahan
 
-- Node.js 20.19+ pada jalur 20.x atau Node.js 22.12+
-- npm
-- Visual Studio Code
+- Pencarian produk berdasarkan judul dan sorting berdasarkan harga, nama, atau rating.
+- Penyimpanan search, kategori, sorting, dan halaman katalog dalam URL.
+- Rating lima bintang dengan pengisian sesuai nilai rating API.
+- Default product image ketika gambar tidak tersedia atau gagal dimuat.
+- Login, register, logout, dan validasi form.
+- Protected routes untuk seller menggunakan session dan token dari API.
+- Manage Products: tambah, edit, hapus, thumbnail, preview gambar, dan urutan produk baru di bagian atas daftar.
+- User Directory dan detail user, termasuk pencarian berdasarkan nama, username, email, atau kota.
+- Hamburger menu pada layar kecil, footer navigation, serta Error Boundary untuk kesalahan rendering React.
 
-### Installation
+## Teknologi dan Library
 
-Install dependencies:
+| Teknologi | Versi utama | Penggunaan |
+| --- | --- | --- |
+| React dan React DOM | 19 | Komponen dan rendering UI |
+| React Router DOM | 7 | Routing, URL state, dan protected routes |
+| Vite | 7 | Development server dan production build |
+| Tailwind CSS | 4 | Styling berbasis komponen dan responsive layout |
+| @vitejs/plugin-react | 5 | Integrasi React dengan Vite |
+| @tailwindcss/vite | 4 | Integrasi Tailwind CSS dengan Vite |
+
+Project menggunakan JavaScript (JSX), HTML, CSS, Fetch API, React Context, custom hooks, dan sessionStorage. Versi dependency yang terpasang secara tepat tercatat dalam `package-lock.json`.
+
+## Cara Menjalankan Project
+
+### Prasyarat
+
+- Node.js 20.19+ pada jalur 20.x atau Node.js 22.12+ (disarankan Node.js 22 LTS yang kompatibel).
+- npm dan Git.
+- Koneksi internet untuk instalasi dependency dan mengakses Fake Store API.
+
+### Instalasi dan development
 
 ```powershell
+git clone https://github.com/arifhabibiee/mini-project-fwd-day-30.git
+cd mini-project-fwd-day-30
 npm.cmd ci
-```
-
-Run development server:
-
-```powershell
 npm.cmd run dev
 ```
 
-Buka alamat localhost yang ditampilkan pada terminal.
+Buka alamat localhost yang ditampilkan di terminal Vite (biasanya `http://localhost:5173`). Perintah menggunakan `npm.cmd` untuk Windows PowerShell. Pada sistem lain, gunakan `npm`.
 
-### Production Build
+### Production build dan preview
 
 ```powershell
 npm.cmd run build
+npm.cmd run preview
 ```
 
-## Project Structure
+Hasil build tersimpan dalam folder `dist/`. Preview biasanya berjalan pada `http://localhost:4173`. Tidak diperlukan API key atau file `.env` untuk konfigurasi yang tersedia saat ini.
+
+## Akun Demo
+
+Buka halaman Login (`/login`) dan gunakan salah satu akun berikut untuk mencoba aplikasi.
+
+| Role | Username | Password | Halaman setelah login |
+| --- | --- | --- | --- |
+| Seller (Penjual) | `mor_2314` | `83r5^_` | Manage Products |
+| Buyer (Pembeli) | `johnd` | `m38rmF$` | Product Catalog |
+
+Kredensial tersebut merupakan data contoh publik dari [Fake Store API](https://fakestoreapi.com/docs) untuk keperluan demonstrasi. Ketersediaan login bergantung pada layanan API. Jangan menggunakan kredensial tersebut untuk akun pribadi atau layanan lain.
+
+Dalam aplikasi ini, `mor_2314` dipetakan sebagai seller, sedangkan akun lain yang berhasil login dipetakan sebagai buyer. Seller memiliki hak pengelolaan produk dan akses direktori pengguna; tidak terdapat role admin terpisah.
+
+## Hak Akses Pengguna
+
+| Fitur | Guest | Buyer | Seller |
+| --- | :---: | :---: | :---: |
+| Product Catalog dan Product Detail | Ya | Ya | Ya |
+| Search, sorting, filtering, dan pagination | Ya | Ya | Ya |
+| Login dan Register | Ya | — | — |
+| Manage Products | — | — | Ya |
+| Tambah, edit, dan hapus produk | — | — | Ya |
+| User Directory dan User Detail | — | — | Ya |
+| Logout | — | Ya | Ya |
+
+Guest yang membuka halaman khusus seller diarahkan ke Login. Buyer yang mencoba mengakses halaman tersebut akan melihat pesan Access restricted.
+
+## Halaman Aplikasi
+
+| Route | Halaman | Akses |
+| --- | --- | --- |
+| `/` | Product Catalog | Publik |
+| `/products/:id` | Product Detail | Publik |
+| `/login` | Login | Guest |
+| `/register` | Register | Guest |
+| `/manage-products` | Manage Products | Seller |
+| `/users` | User Directory | Seller |
+| `/users/:id` | User Detail | Seller |
+
+Route yang tidak dikenali menampilkan halaman Page not found dengan tautan kembali ke katalog. Gunakan data fiktif saat mencoba registrasi.
+
+## Integrasi API
+
+Base URL: `https://fakestoreapi.com`
+
+| Method | Endpoint | Penggunaan |
+| --- | --- | --- |
+| GET | `/products` | Daftar produk dan data dasar katalog |
+| GET | `/products?limit=6` | Contoh pengambilan produk dengan limit |
+| GET | `/products/:id` | Detail produk |
+| GET | `/products/categories` | Daftar kategori |
+| GET | `/products/category/:category` | Daftar produk per kategori, dengan limit jika diperlukan |
+| POST | `/products` | Menambah produk |
+| PUT | `/products/:id` | Mengubah produk dari API |
+| DELETE | `/products/:id` | Menghapus produk dari API |
+| POST | `/auth/login` | Login dan memperoleh token |
+| POST | `/users` | Simulasi registrasi |
+| GET | `/users` | Daftar user |
+| GET | `/users/:id` | Detail user |
+
+API service berada di `src/services/api.js`. Pengambilan data menggunakan custom hook `useRequest`, dengan penanganan loading, error, retry, pembatalan request yang sudah tidak relevan, dan validasi respons produk.
+
+### Strategi pagination, search, dan sorting
+
+Fake Store API mendukung parameter `limit`, tetapi project ini tidak mengandalkan server-side offset atau pencarian berdasarkan keyword. Pada mode default, aplikasi meminta data dengan limit bertambah sesuai halaman (misalnya 6, 12, dan 18), lalu mengambil enam produk yang sesuai melalui JavaScript. Data lengkap juga digunakan untuk mengetahui jumlah produk secara keseluruhan dan per kategori.
+
+Ketika search atau sorting aktif, aplikasi menggunakan dataset lengkap untuk kategori yang dipilih, melakukan pencarian dan pengurutan terlebih dahulu, kemudian pagination. Pendekatan ini merupakan kombinasi pengambilan data dari API dan pengolahan data di frontend, bukan server-side pagination penuh.
+
+### Keterbatasan simulasi
+
+- Fake Store API adalah API latihan. Operasi tambah, edit, dan hapus tidak disimpan permanen di server.
+- Manage Products menampilkan perubahan sementara dalam React state. Produk yang baru ditambahkan memiliki identitas lokal agar tidak bentrok dengan ID hasil simulasi API. Edit dan hapus produk baru dilakukan pada state lokal; perubahan produk asli menggunakan request PUT atau DELETE dan diperbarui pada state lokal. Perubahan ini tidak tersimpan setelah halaman Manage Products dimuat ulang atau ditinggalkan.
+- Registrasi tidak membuat akun permanen yang dapat digunakan untuk login. Gunakan akun contoh API yang telah tersedia untuk mencoba autentikasi.
+- Role seller/buyer, pemeriksaan token, dan protected routes diterapkan di frontend untuk demonstrasi. Session disimpan dalam sessionStorage. Pemeriksaan ini bukan pengganti verifikasi token dan otorisasi pada backend production.
+- Link sosial pada footer mengarah ke halaman utama platform TikTok, Instagram, Facebook, dan X, bukan akun resmi Nexxa.
+
+## Struktur Project
 
 ```text
 public/
   images/
+    icons/
+    social/
+    nexxa-favicon.svg
+    nexxa-hero.webp
+    nexxa-logo-dark.svg
+    nexxa-logo-light.svg
+    product-placeholder.svg
 src/
   components/
-  data/
-    products.js
+  context/
+  hooks/
+  pages/
+  services/
+  utils/
   App.jsx
-  main.jsx
   index.css
-.gitignore
+  main.jsx
 index.html
 package.json
 package-lock.json
@@ -70,19 +177,37 @@ vite.config.js
 README.md
 ```
 
-| Directory / File       | Description                       |
-| ---------------------- | --------------------------------- |
-| `public/images/`       | Product images and brand assets   |
-| `src/components/`      | Reusable React components         |
-| `src/data/products.js` | Product data                      |
-| `src/App.jsx`          | Main application component        |
-| `src/main.jsx`         | React entry point                 |
-| `src/index.css`        | Tailwind theme and custom styling |
+| Folder / File | Fungsi |
+| --- | --- |
+| `public/images/` | Aset logo, hero, ikon, dan placeholder |
+| `src/components/` | Komponen UI yang dapat digunakan kembali |
+| `src/context/` | Pengelolaan session autentikasi |
+| `src/hooks/` | Custom hook pengambilan data |
+| `src/pages/` | Halaman aplikasi |
+| `src/services/` | Request API dan validasi respons |
+| `src/utils/` | Fungsi bantuan autentikasi dan user |
+| `src/App.jsx` | Struktur aplikasi dan routing |
+| `src/main.jsx` | Entry point React dan Error Boundary |
+| `src/index.css` | Tailwind theme dan styling global |
 
-## References
+## Panduan Pengujian Manual
 
-- [React — Passing Props to a Component](https://react.dev/learn/passing-props-to-a-component)
-- [React — Rendering Lists](https://react.dev/learn/rendering-lists)
-- [React — useState](https://react.dev/reference/react/useState)
-- [Tailwind CSS Documentation](https://tailwindcss.com/docs/installation/using-vite)
+- Buka katalog, pilih kategori, pindah halaman, lakukan pencarian dan sorting, lalu buka detail produk.
+- Coba login dengan kedua akun demo, uji kredensial yang salah, dan logout.
+- Sebagai seller, buka Manage Products, tambah produk dengan atau tanpa gambar, edit, dan hapus produk. Periksa juga daftar serta detail user.
+- Sebagai guest atau buyer, coba akses route khusus seller untuk memastikan pembatasan akses tampil.
+- Uji registrasi dengan data fiktif yang valid dan tidak valid. Periksa respons ketika registrasi berhasil atau ditolak.
+- Periksa tampilan pada desktop dan mobile, termasuk menu hamburger, footer, gambar, dan navigasi keyboard.
+
+## Pengembang dan Repository
+
+- GitHub: [arifhabibiee](https://github.com/arifhabibiee)
+- Repository: [mini-project-fwd-day-30](https://github.com/arifhabibiee/mini-project-fwd-day-30)
+
+## Referensi
+
+- [Fake Store API](https://fakestoreapi.com/docs)
+- [React Documentation](https://react.dev/)
+- [React Router Documentation](https://reactrouter.com/)
+- [Tailwind CSS Documentation](https://tailwindcss.com/docs)
 - [Vite Documentation](https://vite.dev/guide/)
