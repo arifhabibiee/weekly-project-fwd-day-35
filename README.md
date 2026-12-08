@@ -5,9 +5,16 @@
 
 # Nexxa — Product Catalog
 
-Nexxa adalah aplikasi frontend katalog produk berbasis React yang dikembangkan untuk Mini Project Full Stack Web Development Bootcamp Batch 13 (Day 30) di Dibimbing. Project ini merupakan pengembangan dari katalog produk pada mini project sebelumnya, dengan integrasi Fake Store API dan antarmuka bertema Olive Street.
+**Website:** [https://nexxa-fwd13.netlify.app](https://nexxa-fwd13.netlify.app)
 
-Repository: [mini-project-fwd-day-30](https://github.com/arifhabibiee/mini-project-fwd-day-30)
+Website di-deploy melalui Netlify dan dapat diakses secara publik. Untuk mencoba fitur autentikasi dan pengelolaan produk, gunakan akun pada bagian [Akun Demo](#akun-demo).
+
+## Tentang Project
+
+Nexxa adalah aplikasi frontend katalog produk berbasis React yang dikembangkan untuk Mini Project Full Stack Web Development Bootcamp Batch 13 (Day 30) di Dibimbing dan dilanjutkan pada Weekly Project Day 35 melalui deployment frontend ke Netlify. Project ini mengintegrasikan Fake Store API dengan antarmuka bertema Olive Street.
+
+- Repository: [weekly-project-fwd-day-35](https://github.com/arifhabibiee/weekly-project-fwd-day-35)
+- Project sebelumnya: [mini-project-fwd-day-30](https://github.com/arifhabibiee/mini-project-fwd-day-30)
 
 ## Fitur
 
@@ -33,14 +40,14 @@ Repository: [mini-project-fwd-day-30](https://github.com/arifhabibiee/mini-proje
 
 ## Teknologi dan Library
 
-| Teknologi | Versi utama | Penggunaan |
-| --- | --- | --- |
-| React dan React DOM | 19 | Komponen dan rendering UI |
-| React Router DOM | 7 | Routing, URL state, dan protected routes |
-| Vite | 7 | Development server dan production build |
-| Tailwind CSS | 4 | Styling berbasis komponen dan responsive layout |
-| @vitejs/plugin-react | 5 | Integrasi React dengan Vite |
-| @tailwindcss/vite | 4 | Integrasi Tailwind CSS dengan Vite |
+| Teknologi            | Versi utama | Penggunaan                                      |
+| -------------------- | ----------- | ----------------------------------------------- |
+| React dan React DOM  | 19          | Komponen dan rendering UI                       |
+| React Router DOM     | 7           | Routing, URL state, dan protected routes        |
+| Vite                 | 7           | Development server dan production build         |
+| Tailwind CSS         | 4           | Styling berbasis komponen dan responsive layout |
+| @vitejs/plugin-react | 5           | Integrasi React dengan Vite                     |
+| @tailwindcss/vite    | 4           | Integrasi Tailwind CSS dengan Vite              |
 
 Project menggunakan JavaScript (JSX), HTML, CSS, Fetch API, React Context, custom hooks, dan sessionStorage. Versi dependency yang terpasang secara tepat tercatat dalam `package-lock.json`.
 
@@ -55,8 +62,8 @@ Project menggunakan JavaScript (JSX), HTML, CSS, Fetch API, React Context, custo
 ### Instalasi dan development
 
 ```powershell
-git clone https://github.com/arifhabibiee/mini-project-fwd-day-30.git
-cd mini-project-fwd-day-30
+git clone https://github.com/arifhabibiee/weekly-project-fwd-day-35.git
+cd weekly-project-fwd-day-35
 npm.cmd ci
 npm.cmd run dev
 ```
@@ -72,14 +79,38 @@ npm.cmd run preview
 
 Hasil build tersimpan dalam folder `dist/`. Preview biasanya berjalan pada `http://localhost:4173`. Tidak diperlukan API key atau file `.env` untuk konfigurasi yang tersedia saat ini.
 
+## Deployment
+
+| Konfigurasi           | Nilai                                       |
+| --------------------- | ------------------------------------------- |
+| Hosting               | Netlify                                     |
+| Framework             | React + Vite                                |
+| Production branch     | `main`                                      |
+| Build command         | `npm run build`                             |
+| Publish directory     | `dist`                                      |
+| API base URL          | `https://fakestoreapi.com`                  |
+| Environment variables | Tidak diperlukan untuk konfigurasi saat ini |
+
+Repository GitHub terhubung dengan Netlify untuk continuous deployment. Setiap push ke branch `main` memicu proses build dan deployment otomatis.
+
+### SPA Routing
+
+Aplikasi menggunakan React Router dengan `BrowserRouter`. File `public/_redirects` berisi aturan berikut:
+
+```text
+/* /index.html 200
+```
+
+Vite menyalin file tersebut ke folder `dist/` saat production build. Aturan ini memungkinkan Netlify menyajikan `index.html` ketika pengguna membuka atau memuat ulang route aplikasi secara langsung, sehingga navigasi ditangani oleh React Router.
+
 ## Akun Demo
 
 Buka halaman Login (`/login`) dan gunakan salah satu akun berikut untuk mencoba aplikasi.
 
-| Role | Username | Password | Halaman setelah login |
-| --- | --- | --- | --- |
-| Seller (Penjual) | `mor_2314` | `83r5^_` | Manage Products |
-| Buyer (Pembeli) | `johnd` | `m38rmF$` | Product Catalog |
+| Role             | Username   | Password  | Halaman setelah login |
+| ---------------- | ---------- | --------- | --------------------- |
+| Seller (Penjual) | `mor_2314` | `83r5^_`  | Manage Products       |
+| Buyer (Pembeli)  | `johnd`    | `m38rmF$` | Product Catalog       |
 
 Kredensial tersebut merupakan data contoh publik dari [Fake Store API](https://fakestoreapi.com/docs) untuk keperluan demonstrasi. Ketersediaan login bergantung pada layanan API. Jangan menggunakan kredensial tersebut untuk akun pribadi atau layanan lain.
 
@@ -87,29 +118,29 @@ Dalam aplikasi ini, `mor_2314` dipetakan sebagai seller, sedangkan akun lain yan
 
 ## Hak Akses Pengguna
 
-| Fitur | Guest | Buyer | Seller |
-| --- | :---: | :---: | :---: |
-| Product Catalog dan Product Detail | Ya | Ya | Ya |
-| Search, sorting, filtering, dan pagination | Ya | Ya | Ya |
-| Login dan Register | Ya | — | — |
-| Manage Products | — | — | Ya |
-| Tambah, edit, dan hapus produk | — | — | Ya |
-| User Directory dan User Detail | — | — | Ya |
-| Logout | — | Ya | Ya |
+| Fitur                                      | Guest | Buyer | Seller |
+| ------------------------------------------ | :---: | :---: | :----: |
+| Product Catalog dan Product Detail         |  Ya   |  Ya   |   Ya   |
+| Search, sorting, filtering, dan pagination |  Ya   |  Ya   |   Ya   |
+| Login dan Register                         |  Ya   |   —   |   —    |
+| Manage Products                            |   —   |   —   |   Ya   |
+| Tambah, edit, dan hapus produk             |   —   |   —   |   Ya   |
+| User Directory dan User Detail             |   —   |   —   |   Ya   |
+| Logout                                     |   —   |  Ya   |   Ya   |
 
 Guest yang membuka halaman khusus seller diarahkan ke Login. Buyer yang mencoba mengakses halaman tersebut akan melihat pesan Access restricted.
 
 ## Halaman Aplikasi
 
-| Route | Halaman | Akses |
-| --- | --- | --- |
-| `/` | Product Catalog | Publik |
-| `/products/:id` | Product Detail | Publik |
-| `/login` | Login | Guest |
-| `/register` | Register | Guest |
+| Route              | Halaman         | Akses  |
+| ------------------ | --------------- | ------ |
+| `/`                | Product Catalog | Publik |
+| `/products/:id`    | Product Detail  | Publik |
+| `/login`           | Login           | Guest  |
+| `/register`        | Register        | Guest  |
 | `/manage-products` | Manage Products | Seller |
-| `/users` | User Directory | Seller |
-| `/users/:id` | User Detail | Seller |
+| `/users`           | User Directory  | Seller |
+| `/users/:id`       | User Detail     | Seller |
 
 Route yang tidak dikenali menampilkan halaman Page not found dengan tautan kembali ke katalog. Gunakan data fiktif saat mencoba registrasi.
 
@@ -117,20 +148,20 @@ Route yang tidak dikenali menampilkan halaman Page not found dengan tautan kemba
 
 Base URL: `https://fakestoreapi.com`
 
-| Method | Endpoint | Penggunaan |
-| --- | --- | --- |
-| GET | `/products` | Daftar produk dan data dasar katalog |
-| GET | `/products?limit=6` | Contoh pengambilan produk dengan limit |
-| GET | `/products/:id` | Detail produk |
-| GET | `/products/categories` | Daftar kategori |
-| GET | `/products/category/:category` | Daftar produk per kategori, dengan limit jika diperlukan |
-| POST | `/products` | Menambah produk |
-| PUT | `/products/:id` | Mengubah produk dari API |
-| DELETE | `/products/:id` | Menghapus produk dari API |
-| POST | `/auth/login` | Login dan memperoleh token |
-| POST | `/users` | Simulasi registrasi |
-| GET | `/users` | Daftar user |
-| GET | `/users/:id` | Detail user |
+| Method | Endpoint                       | Penggunaan                                               |
+| ------ | ------------------------------ | -------------------------------------------------------- |
+| GET    | `/products`                    | Daftar produk dan data dasar katalog                     |
+| GET    | `/products?limit=6`            | Contoh pengambilan produk dengan limit                   |
+| GET    | `/products/:id`                | Detail produk                                            |
+| GET    | `/products/categories`         | Daftar kategori                                          |
+| GET    | `/products/category/:category` | Daftar produk per kategori, dengan limit jika diperlukan |
+| POST   | `/products`                    | Menambah produk                                          |
+| PUT    | `/products/:id`                | Mengubah produk dari API                                 |
+| DELETE | `/products/:id`                | Menghapus produk dari API                                |
+| POST   | `/auth/login`                  | Login dan memperoleh token                               |
+| POST   | `/users`                       | Simulasi registrasi                                      |
+| GET    | `/users`                       | Daftar user                                              |
+| GET    | `/users/:id`                   | Detail user                                              |
 
 API service berada di `src/services/api.js`. Pengambilan data menggunakan custom hook `useRequest`, dengan penanganan loading, error, retry, pembatalan request yang sudah tidak relevan, dan validasi respons produk.
 
@@ -152,6 +183,7 @@ Ketika search atau sorting aktif, aplikasi menggunakan dataset lengkap untuk kat
 
 ```text
 public/
+  _redirects
   images/
     icons/
     social/
@@ -177,18 +209,19 @@ vite.config.js
 README.md
 ```
 
-| Folder / File | Fungsi |
-| --- | --- |
-| `public/images/` | Aset logo, hero, ikon, dan placeholder |
-| `src/components/` | Komponen UI yang dapat digunakan kembali |
-| `src/context/` | Pengelolaan session autentikasi |
-| `src/hooks/` | Custom hook pengambilan data |
-| `src/pages/` | Halaman aplikasi |
-| `src/services/` | Request API dan validasi respons |
-| `src/utils/` | Fungsi bantuan autentikasi dan user |
-| `src/App.jsx` | Struktur aplikasi dan routing |
-| `src/main.jsx` | Entry point React dan Error Boundary |
-| `src/index.css` | Tailwind theme dan styling global |
+| Folder / File       | Fungsi                                   |
+| ------------------- | ---------------------------------------- |
+| `public/_redirects` | Konfigurasi SPA routing pada Netlify     |
+| `public/images/`    | Aset logo, hero, ikon, dan placeholder   |
+| `src/components/`   | Komponen UI yang dapat digunakan kembali |
+| `src/context/`      | Pengelolaan session autentikasi          |
+| `src/hooks/`        | Custom hook pengambilan data             |
+| `src/pages/`        | Halaman aplikasi                         |
+| `src/services/`     | Request API dan validasi respons         |
+| `src/utils/`        | Fungsi bantuan autentikasi dan user      |
+| `src/App.jsx`       | Struktur aplikasi dan routing            |
+| `src/main.jsx`      | Entry point React dan Error Boundary     |
+| `src/index.css`     | Tailwind theme dan styling global        |
 
 ## Panduan Pengujian Manual
 
@@ -202,7 +235,8 @@ README.md
 ## Pengembang dan Repository
 
 - GitHub: [arifhabibiee](https://github.com/arifhabibiee)
-- Repository: [mini-project-fwd-day-30](https://github.com/arifhabibiee/mini-project-fwd-day-30)
+- Repository: [weekly-project-fwd-day-35](https://github.com/arifhabibiee/weekly-project-fwd-day-35)
+- Live website: [nexxa-fwd13.netlify.app](https://nexxa-fwd13.netlify.app)
 
 ## Referensi
 
